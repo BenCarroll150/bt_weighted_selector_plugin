@@ -1,0 +1,42 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://bm57h4lm022ck"]
+
+[ext_resource type="Script" uid="uid://dqemsjev16caf" path="res://addons/bt_weighted_selector/src/bt_weighted_selector.gd" id="1_6kuyo"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_l4anq"]
+
+[sub_resource type="BTConsolePrint" id="BTConsolePrint_6kuyo"]
+text = "Style"
+
+[sub_resource type="BTSequence" id="BTSequence_l4anq"]
+custom_name = "Style Branch"
+children = [SubResource("BTConsolePrint_6kuyo")]
+metadata/weight_member = "style"
+
+[sub_resource type="BTConsolePrint" id="BTConsolePrint_jwj43"]
+text = "Damage"
+
+[sub_resource type="BTSequence" id="BTSequence_kxk1o"]
+custom_name = "Damage Branch"
+children = [SubResource("BTConsolePrint_jwj43")]
+metadata/weight_member = "damage"
+
+[sub_resource type="BTConsolePrint" id="BTConsolePrint_alme7"]
+text = "Aggression"
+
+[sub_resource type="BTSequence" id="BTSequence_qu6iv"]
+custom_name = "Aggression Branch"
+children = [SubResource("BTConsolePrint_alme7")]
+metadata/weight_member = "aggression"
+
+[sub_resource type="BTProbabilitySelector" id="BTProbabilitySelector_6kuyo"]
+children = [SubResource("BTSequence_l4anq"), SubResource("BTSequence_kxk1o"), SubResource("BTSequence_qu6iv")]
+script = ExtResource("1_6kuyo")
+weighting_var = &"stats"
+weight_mapping = null
+
+[sub_resource type="BTSelector" id="BTSelector_kxk1o"]
+children = [SubResource("BTProbabilitySelector_6kuyo")]
+
+[resource]
+blackboard_plan = SubResource("BlackboardPlan_l4anq")
+root_task = SubResource("BTSelector_kxk1o")

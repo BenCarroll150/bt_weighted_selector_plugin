@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cbotoahucurtn"]
+
+[ext_resource type="Script" uid="uid://c1o2er4hrk780" path="res://test.gd" id="1_37kl0"]
+[ext_resource type="Script" uid="uid://8stiyjom3ue1" path="res://stats.gd" id="2_6uqi0"]
+[ext_resource type="BehaviorTree" uid="uid://bm57h4lm022ck" path="res://ai/trees/test_tree.tres" id="2_8uh7m"]
+
+[sub_resource type="Resource" id="Resource_ppyta"]
+script = ExtResource("2_6uqi0")
+style = 2.0
+damage = 5.0
+aggression = 0.0
+metadata/_custom_type_script = "uid://8stiyjom3ue1"
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_6uqi0"]
+
+[node name="test" type="Node2D" unique_id=275947848]
+script = ExtResource("1_37kl0")
+stats = SubResource("Resource_ppyta")
+
+[node name="BTPlayer" type="BTPlayer" parent="." unique_id=1049822114]
+behavior_tree = ExtResource("2_8uh7m")
+blackboard_plan = SubResource("BlackboardPlan_6uqi0")
